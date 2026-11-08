@@ -20,6 +20,8 @@ class Flag: public Stiefel{ public:
 	int getDimension() const override;
 
 	Eigen::MatrixXd symf(Eigen::MatrixXd PtX) const override;
+	Eigen::MatrixXd TransportTangent(Eigen::MatrixXd Y, Eigen::MatrixXd Z) const override;
+	Eigen::MatrixXd TransportManifold(Eigen::MatrixXd X, Manifold& N) const override;
 
 	std::unique_ptr<Manifold> Clone() const override;
 	std::shared_ptr<Manifold> Share() const override;

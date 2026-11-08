@@ -51,6 +51,26 @@ Eigen::MatrixXd Flag::symf(Eigen::MatrixXd PtX) const{
 	return PtX;
 }
 
+// https://doi.org/10.1007/s10589-024-00568-6
+Eigen::MatrixXd Flag::TransportTangent(Eigen::MatrixXd Y, Eigen::MatrixXd Z) const{
+	if ( Geodesic == "POLAR" ){ // Projection on the tangent space of Retr Z.
+		const Eigen::MatrixXd transported = Stiefel::TransportTangent(Y, Z);
+		const Eigen::MatrixXd point = Retract(Z);
+		const Eigen::MatrixXd BX = B.size() ? ( B * transported ).eval() : transported;
+		return transported - point * symf(point.transpose() * BX);
+	}else __Check_Geodesic_Func__
+}
+
+Eigen::MatrixXd Flag::TransportManifold(Eigen::MatrixXd X, Manifold& N) const{
+	__Check_Vec_Transport__
+	const Flag& destination = static_cast<const Flag&>(N);
+	const Eigen::MatrixXd Z = InverseRetract(N);
+	if ( Geodesic == "POLAR" ){
+		const Eigen::MatrixXd transported = Stiefel::TransportTangent(X, Z);
+		return destination.TangentProjection(transported);
+	}else __Check_Geodesic_Func__
+}
+
 std::unique_ptr<Manifold> Flag::Clone() const{
 	return std::make_unique<Flag>(*this);
 }
