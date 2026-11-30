@@ -47,7 +47,7 @@ void ConjugateGradient::Calculate(double R){
 		const Eigen::VectorXd Ap = proj(A(p));
 		const double pAp = dot(p, Ap);
 		const double Llast = L;
-		L = 0.5 * dot( r - b, v );
+		L = 0.5 * dot( - r - b, v );
 		if (Verbose) std::printf("| %5.1E |  %17.10f  | % 5.1E |", std::sqrt(r2), L, L - Llast);
 
 		const double alpha = r2 / pAp;
