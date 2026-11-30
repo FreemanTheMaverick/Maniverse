@@ -143,10 +143,15 @@ Eigen::VectorXd Iterate::ObjectiveHessian(Eigen::VectorXd Xvec) const{
 std::vector<double> Iterate::calcLambda() const{
 	const int ncons = this->Constraints.size();
 	if ( ncons == 0 ) throw std::runtime_error("No constraints to calculate Lagrange multipliers for!");
-	Eigen::VectorXd Gf = this->ObjectiveGradient;
-	Eigen::MatrixXd Gg = Eigen::MatrixXd::Zero(Gf.size(), ncons);
-	for ( int i = 0; i < ncons; i++ ) Gg.col(i) = this->Constraints[i].Gradient;
-	const Eigen::VectorXd lambda = - Gg.colPivHouseholderQr().solve(Gf);
+	Eigen::MatrixXd Gg = Eigen::MatrixXd::Zero(this->TotalSize, ncons);
+	Eigen::MatrixXd BGg = Eigen::MatrixXd::Zero(this->TotalSize, ncons);
+	for ( int i = 0; i < ncons; i++ ){
+		Gg.col(i) = this->Constraints[i].Gradient;
+		BGg.col(i) = this->Flat(this->Constraints[i].Gradient);
+	}
+	const Eigen::MatrixXd A = Gg.transpose() * BGg;
+	Eigen::VectorXd b = Gg.transpose() * this->Flat(this->ObjectiveGradient);
+	const Eigen::VectorXd lambda = - A.colPivHouseholderQr().solve(b);
 	return std::vector<double>(lambda.data(), lambda.data() + ncons);
 }
 
