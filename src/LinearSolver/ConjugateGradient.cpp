@@ -19,7 +19,7 @@ namespace Maniverse{
 ConjugateGradient::ConjugateGradient(
 	bool FrownNPC, std::array<double, 2> Tolerance, int MaxIter, bool Verbose
 ) : LinearSolver(FrownNPC, Tolerance, MaxIter, Verbose){
-	if (Verbose) std::printf("Linear solver type                       : Conjugate gradient\n");
+	if (Verbose) std::printf("Algorithm                                : Conjugate gradient\n");
 }
 
 void ConjugateGradient::Calculate(double R){

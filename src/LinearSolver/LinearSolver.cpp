@@ -5,8 +5,9 @@
 #endif
 
 #include <Eigen/Dense>
-#include <array>
+#include <functional>
 #include <cmath>
+#include <array>
 
 #include "../Manifold/Manifold.h"
 

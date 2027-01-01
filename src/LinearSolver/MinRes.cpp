@@ -19,7 +19,7 @@ namespace Maniverse{
 MinRes::MinRes(
 	bool FrownNPC, std::array<double, 2> Tolerance, int MaxIter, bool Verbose
 ) : LinearSolver(FrownNPC, Tolerance, MaxIter, Verbose){
-	if (Verbose) std::printf("Linear solver type                       : MinRes\n");
+	if (Verbose) std::printf("Algorithm                                : Minimal residual\n");
 }
 
 // General algorithm: https://doi.org/10.1137/21M143666X

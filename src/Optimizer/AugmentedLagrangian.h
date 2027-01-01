@@ -23,7 +23,7 @@ namespace Maniverse{
 	for ( Constraint& constraint : M.Constraints ) std::printf(" % E", constraint.Func->Value);\
 	std::printf("\n");\
 	std::printf("Constraint gradient norm:");\
-	for ( Constraint& constraint : M.Constraints ) std::printf(" % E", constraint.Gradient.norm());\
+	for ( Constraint& constraint : M.Constraints ) std::printf(" % E", std::sqrt(M.Inner(constraint.Gradient, constraint.Gradient)));\
 	std::printf("\n");\
 	Eigen::MatrixXd cons_jac(M.Point.size(), ncons);\
 	for ( int i = 0; i < (int)M.Constraints.size(); i++ ) cons_jac.col(i) = M.Constraints[i].Gradient;\
