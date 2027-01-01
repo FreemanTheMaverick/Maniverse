@@ -42,13 +42,11 @@ void ConjugateGradient::Calculate(double R){
 	const auto start = __now__;
 
 	for ( int iiter = 0; iiter < MaxIter; iiter++ ){
-		if (Verbose) std::printf("| %4d ", iiter);
-
 		const Eigen::VectorXd Ap = proj(A(p));
 		const double pAp = dot(p, Ap);
 		const double Llast = L;
 		L = 0.5 * dot( - r - b, v );
-		if (Verbose) std::printf("| %5.1E |  %17.10f  | % 5.1E |", std::sqrt(r2), L, L - Llast);
+		if (Verbose) std::printf("| %4d | %5.1E |  %17.10f  | % 5.1E |", iiter, std::sqrt(r2), L, L - Llast);
 
 		const double alpha = r2 / pAp;
 		const Eigen::VectorXd vplus = proj(v + alpha * p);
